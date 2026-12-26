@@ -97,6 +97,19 @@ resource "azurerm_storage_account" "evidence" {
   tags = local.common_tags
 }
 
+# Lab 6 gate test: intentionally non-compliant. This PR must fail conftest and stay unmerged.
+resource "azurerm_storage_account" "gate_test_public" {
+  name                            = "stgrcgatetestb82055"
+  resource_group_name             = local.evidence_rg
+  location                        = var.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  min_tls_version                 = "TLS1_2"
+  allow_nested_items_to_be_public = true
+  shared_access_key_enabled       = true
+  tags                            = local.common_tags
+}
+
 resource "azurerm_storage_container" "reports" {
   name               = "reports"
   storage_account_id = azurerm_storage_account.evidence.id
