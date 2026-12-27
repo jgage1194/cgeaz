@@ -31,7 +31,9 @@ you departed from this one and why.
 
 Each stage is a Terraform root module with its own state file in the shared
 `tfstate` container (bootstrapped once by `labs/03-foundation/bootstrap.sh`, the one
-piece that cannot manage itself). Stages are applied in number order and destroyed in
+piece that cannot manage itself). The state account is versioned, TLS 1.2, public
+blob access off, and shared-key access off; Terraform talks to it with Azure AD
+(`use_azuread_auth = true`). Stages are applied in number order and destroyed in
 reverse. Stage 05 is a lab, not a stage directory: it reads stage 04's artifacts and
 produces prose; it never decides anything.
 
@@ -50,9 +52,12 @@ are the interface; everything else is private implementation.
 
 Stage 01 adopts the Lab 1–2 resources (management groups, sandbox resource group,
 Log Analytics workspace) with `terraform import` rather than recreating them. Stage 02
-is discovery-first: `azapi` data sources read every Defender plan's current tier and
-activation converges only the measured gap; a plan already at Standard stays
-untouched and becomes change-managed.
+is discovery-first: `azapi` data sources read every Defender plan's current tier
+before any write. Activation then keeps every baseline plan at Standard. That is
+deliberate. Keying `for_each` on the live gap would destroy a plan Terraform had
+just enabled on the next run, because the gap would be empty. The measured gap is
+published as `activation_needed`; a plan already at Standard stays Standard and
+becomes change-managed.
 
 ## 2. Data flow
 
@@ -172,7 +177,7 @@ change. None of them remediates, so they do not widen the remediation identity.
 |---|---|---|
 | `cge-audit-kv-purge-protection` | `Microsoft.KeyVault/vaults/enablePurgeProtection` | Purge protection cannot be turned off once enabled |
 | `cge-audit-app-min-tls` | `Microsoft.Web/sites/siteConfig.minTlsVersion` | Inventory first; the seed app is deliberately TLS 1.0 |
-| `cge-audit-nsg-mgmt-ports` | NSG `securityRules` access/direction/source/port aliases | Records 22/3389 from Internet without dropping traffic |
+| `cge-audit-nsg-mgmt-ports` | Child alias `Microsoft.Network/networkSecurityGroups/securityRules` for access, direction, source, and both port forms | Records 22/3389 from Internet without dropping traffic |
 
 Blast radius for each definition is in the comment block above the resource in
 `stages/01-foundation/policies.tf`. Rollback is set the matching `*_policy_effect`

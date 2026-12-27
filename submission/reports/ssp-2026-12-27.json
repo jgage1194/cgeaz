@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "2223bfa8-4e84-54cc-b982-d9577fd80ebb",
+    "uuid": "1502cabd-6b83-5c0d-8b59-a1d629663b18",
     "metadata": {
       "title": "FAFO Azure sandbox \u2014 FedRAMP Moderate shape SSP",
-      "last-modified": "2026-12-27T19:12:21.548227+00:00",
+      "last-modified": "2026-12-27T19:46:02.570514+00:00",
       "version": "1.0.0",
       "oscal-version": "1.1.2",
       "roles": [
@@ -12,7 +12,7 @@
           "title": "GRC Engineer"
         }
       ],
-      "remarks": "Generated from the evidence store only. assessments run 93d58d77-322f-47d2-97ac-f88ec87ec96d; keyvaults run c3211c15-b14f-4018-87ef-547b9a0d939c."
+      "remarks": "Generated from the evidence store only. assessments run 22136b90-c600-48a8-9061-ee0e546fdfcb; keyvaults run cdaa8b88-c8be-42cd-8805-3365b0c6721a."
     },
     "import-profile": {
       "href": "https://raw.githubusercontent.com/GSA/fedramp-automation/master/dist/content/rev5/baselines/json/FedRAMP_rev5_MODERATE-baseline_profile.json"
@@ -493,11 +493,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/a5b3646b1e8640166f38b7527dab5b6e",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=2c79b4af-f830-b61e-92b9-63dfa30f16e4; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=2c79b4af-f830-b61e-92b9-63dfa30f16e4; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -507,11 +507,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/92b4e154fd49b6ab46c97fc4c05db68a",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=cb0acdc6-0846-fd48-debe-9905af151b6d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-collectors-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=cb0acdc6-0846-fd48-debe-9905af151b6d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-collectors-r6ihzz"
             }
           ]
         },
@@ -521,11 +521,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/1e527b6e3e3cb16c37a10fc2be2f7592",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=e0e431eb-22b3-4f34-ae0d-5ec229fc28e7; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=e0e431eb-22b3-4f34-ae0d-5ec229fc28e7; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -535,11 +535,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/8c2f7ecdb1d6cf8b49e1ce8a2000b5e6",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=9f97e78d-88ee-a48d-abe2-5ef12954e7ea; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=9f97e78d-88ee-a48d-abe2-5ef12954e7ea; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -549,11 +549,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/aaffdeadb2407ecf10fc639dfdcc78dd",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=77758c9d-8a56-5f54-6ff7-69a762ca6004; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=77758c9d-8a56-5f54-6ff7-69a762ca6004; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -563,11 +563,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/61e4759d9b45f6363b1e79e866388e7c",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
             }
           ]
         },
@@ -577,11 +577,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/8148e21fc71d2173bb8f8538b2eb5934",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
             }
           ]
         },
@@ -591,11 +591,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/3af8d9a2c2371656c03fa071381389af",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
             }
           ]
         },
@@ -605,11 +605,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/d621310f3529e85df0df6852a0cbd928",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=ad4f3ff1-30eb-5042-16ed-27198f640b8d; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
             }
           ]
         },
@@ -619,11 +619,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/7df9a84ba04eb7646a0e0119ad89b8e3",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=f0fb2a7e-16d5-849f-be57-86db712e9bd0; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=f0fb2a7e-16d5-849f-be57-86db712e9bd0; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -633,11 +633,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/fbcb33f8b816987200ac666256fbdd0d",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=276b1952-c364-852b-11e5-657f0fa34dc6; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=276b1952-c364-852b-11e5-657f0fa34dc6; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
             }
           ]
         },
@@ -647,11 +647,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/5b1163c108b474b2bf39f1f905894757",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=3869fbd7-5d90-84e4-37bd-d9a7f4ce9a24; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=3869fbd7-5d90-84e4-37bd-d9a7f4ce9a24; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -661,11 +661,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/5c549adea2b470b2eec8805d7d5e5828",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
             }
           ]
         },
@@ -675,11 +675,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/fa30b95f940885da48be19880d69abef",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
             }
           ]
         },
@@ -689,11 +689,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/d26d8e81d479f03ac5d7b86c3c3fad2a",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
             }
           ]
         },
@@ -703,11 +703,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/0474e726ad28bc5ebd12e46545180c38",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
             }
           ]
         },
@@ -717,11 +717,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/9623360dc42a450a518b364c7c791a8f",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=26f0d5bb-1398-49be-83c5-7161c2e39d8b; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=26f0d5bb-1398-49be-83c5-7161c2e39d8b; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -731,11 +731,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/cd117622d396785a4d4aad7aa3ac0e9e",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0876ef51-fee7-449d-ba1e-f2662c7e43c6; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0876ef51-fee7-449d-ba1e-f2662c7e43c6; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -745,11 +745,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/575c51c743cbd551869e28d521dd5f33",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=334a182c-7c2c-41bc-ae1e-55327891ab50; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=334a182c-7c2c-41bc-ae1e-55327891ab50; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
             }
           ]
         },
@@ -759,11 +759,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/02e485ecea25dcff956b32e94e534677",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=80dc29d6-9887-4071-a66c-e763376c2de3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=80dc29d6-9887-4071-a66c-e763376c2de3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
             }
           ]
         },
@@ -773,11 +773,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/53985c3d486dd8b2b343583044f1aa9c",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-tfstate/providers/microsoft.storage/storageaccounts/stgrctfstateb8205583"
             }
           ]
         },
@@ -787,11 +787,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/32a62b6fcd0cb77c1534954d97c29937",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.storage/storageaccounts/stgrcseed18559"
             }
           ]
         },
@@ -801,11 +801,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/90698a2914614924a6068a5b88523161",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=3b363842-30f5-4056-980d-3a40fa5de8b3; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
             }
           ]
         },
@@ -815,11 +815,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/c46a1560b9f683c7cb4ca5258001b669",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=964349c3-52e3-be93-244e-fa3cc527f4c9; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.operationalinsights/workspaces/law-grc-sandbox"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=964349c3-52e3-be93-244e-fa3cc527f4c9; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.operationalinsights/workspaces/law-grc-sandbox"
             }
           ]
         },
@@ -829,11 +829,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/cdd2d8caa2797f2988ca5afdf178eb5c",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=f57c1677-d9cc-0b2a-4237-8f17f8239c4b; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.operationalinsights/workspaces/law-grc-sandbox"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=f57c1677-d9cc-0b2a-4237-8f17f8239c4b; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-sandbox-dev/providers/microsoft.operationalinsights/workspaces/law-grc-sandbox"
             }
           ]
         },
@@ -843,11 +843,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/4efb73db4d69e50828aba4066c3c25b2",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c22fa4a-e5eb-5b1b-de7c-06c974127e24; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c22fa4a-e5eb-5b1b-de7c-06c974127e24; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -857,11 +857,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/2a077206c4f0a99cd102f5a0481b015d",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/virtualmachines"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/virtualmachines"
             }
           ]
         },
@@ -871,11 +871,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/c3d9d9159eaf66ab90bd58be30dc0c77",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/sqlservervirtualmachines"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/sqlservervirtualmachines"
             }
           ]
         },
@@ -885,11 +885,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/8256190c3c46100015cdcb14e54522d1",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/sqlservers"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/sqlservers"
             }
           ]
         },
@@ -899,11 +899,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/cada914b99ffd2b5932883103d3e7aa4",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/opensourcerelationaldatabases"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/opensourcerelationaldatabases"
             }
           ]
         },
@@ -913,11 +913,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/130a751e1d76ddbc04ea33c2de278f91",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/cosmosdbs"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/cosmosdbs"
             }
           ]
         },
@@ -927,11 +927,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/7bc83c3a1056ec5b7b3b025cfdb6a2cf",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/containers"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/containers"
             }
           ]
         },
@@ -941,11 +941,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/2c5db9cd76c38e9e943268c97bd62bf8",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/cloudposture"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/cloudposture"
             }
           ]
         },
@@ -955,11 +955,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/d5b93d7765ccaad4d25a9811d795d726",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/arm"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/arm"
             }
           ]
         },
@@ -969,11 +969,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/b0ca76b0865a0d6b8eb300ec2e47524d",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/appservices"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/appservices"
             }
           ]
         },
@@ -983,11 +983,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/3023d71dca6a662c6481ce436197ac83",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/api"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/api"
             }
           ]
         },
@@ -997,11 +997,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/1bd8494d4d01e77ab25c2e1e3a3d536f",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/ai"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=0c176944-befa-3def-f44b-560699988734; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/microsoft.security/pricings/ai"
             }
           ]
         },
@@ -1011,11 +1011,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/e5731c016c389aede4338e6266ea92d3",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-collectors-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-collectors-r6ihzz"
             }
           ]
         },
@@ -1025,11 +1025,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/577d430b5e1471d4dfb69009ed36b8e8",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/serverfarms/asp-grc-collectors-dev"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/serverfarms/asp-grc-collectors-dev"
             }
           ]
         },
@@ -1039,11 +1039,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/423cb7cab8b88fce4e550851d632495e",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcfuncr6ihzz"
             }
           ]
         },
@@ -1053,11 +1053,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/e10acc92ea51a26f8a93f67b75a2e013",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.storage/storageaccounts/stgrcevidr6ihzz"
             }
           ]
         },
@@ -1067,11 +1067,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/d484b7488d1632d6ce7862f83ebc58f4",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=35acf108-84bf-3626-97ee-67a361d32006; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.documentdb/databaseaccounts/cosmos-grc-evidence-r6ihzz"
             }
           ]
         },
@@ -1081,11 +1081,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/86dd98b7407ffa0f0d9422bec033daa3",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=5fe196e2-22c7-5e40-378f-be94baa6ba5e; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=5fe196e2-22c7-5e40-378f-be94baa6ba5e; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -1095,11 +1095,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/28285c97d0b1a8792a791accdbcd20e1",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=991e6240-afac-2bad-600f-86da94fd9269; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=991e6240-afac-2bad-600f-86da94fd9269; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -1109,11 +1109,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/a8f8218f1a2d5f8f1cea651e752ec5d4",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=83c16401-b71c-b1e4-1b30-bf478bd08568; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=83c16401-b71c-b1e4-1b30-bf478bd08568; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -1123,11 +1123,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/c692210d20d048bf29b2e6ede743196a",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=787b7b02-2a92-9485-46a3-009afe4a6bf1; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=787b7b02-2a92-9485-46a3-009afe4a6bf1; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -1137,11 +1137,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:25.681509+00:00",
+          "collected": "2026-12-27T19:45:16.535846+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://assessments/f646aa68e9684ae94a67e1a7d9dd8846",
-              "description": "runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; assessmentId=109201d2-1f48-78e5-eaa3-1d7f9c879786; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
+              "description": "runId=22136b90-c600-48a8-9061-ee0e546fdfcb; assessmentId=109201d2-1f48-78e5-eaa3-1d7f9c879786; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372"
             }
           ]
         },
@@ -1151,11 +1151,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:39.734293+00:00",
+          "collected": "2026-12-27T19:45:29.016133+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://keyvaults/74ebaaf1becf401a616e02e3d15bbf88",
-              "description": "runId=c3211c15-b14f-4018-87ef-547b9a0d939c; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
+              "description": "runId=cdaa8b88-c8be-42cd-8805-3365b0c6721a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
             }
           ]
         },
@@ -1165,11 +1165,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:39.734293+00:00",
+          "collected": "2026-12-27T19:45:29.016133+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://keyvaults/74ebaaf1becf401a616e02e3d15bbf88",
-              "description": "runId=c3211c15-b14f-4018-87ef-547b9a0d939c; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
+              "description": "runId=cdaa8b88-c8be-42cd-8805-3365b0c6721a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
             }
           ]
         },
@@ -1179,11 +1179,11 @@
           "methods": [
             "TEST"
           ],
-          "collected": "2026-12-27T19:11:39.734293+00:00",
+          "collected": "2026-12-27T19:45:29.016133+00:00",
           "relevant-evidence": [
             {
               "href": "cosmos://keyvaults/74ebaaf1becf401a616e02e3d15bbf88",
-              "description": "runId=c3211c15-b14f-4018-87ef-547b9a0d939c; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
+              "description": "runId=cdaa8b88-c8be-42cd-8805-3365b0c6721a; resourceId=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-fafo-prod/providers/Microsoft.KeyVault/vaults/kv-fafo-b82055"
             }
           ]
         }

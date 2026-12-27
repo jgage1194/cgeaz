@@ -17,7 +17,7 @@ echo ">> State resource group: $RG_STATE"
 az group create --name "$RG_STATE" --location "$LOCATION" \
   --tags env=shared purpose=terraform-state --output none
 
-echo ">> State storage account: $SA_NAME (versioned, no public blob access)"
+echo ">> State storage account: $SA_NAME (versioned, no public blob access, shared keys off)"
 az storage account create \
   --name "$SA_NAME" \
   --resource-group "$RG_STATE" \
@@ -56,6 +56,13 @@ az role assignment create \
   --scope "/subscriptions/$SUB_ID/resourceGroups/$RG_STATE" \
   --output none 2>/dev/null || echo "   (already granted)"
 echo "   Note: a fresh role grant can take 1-2 minutes to propagate before terraform init works."
+
+echo ">> Disabling shared-key access on state storage (Azure AD / OIDC only)"
+az storage account update \
+  --name "$SA_NAME" \
+  --resource-group "$RG_STATE" \
+  --allow-shared-key-access false \
+  --output none
 
 BACKEND_FILE="$(dirname "$0")/backend.hcl"
 cat > "$BACKEND_FILE" <<EOF

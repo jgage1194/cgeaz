@@ -48,12 +48,14 @@ resource "azurerm_linux_function_app" "reporting" {
   service_plan_id            = azurerm_service_plan.reporting.id
   storage_account_name       = azurerm_storage_account.func_internal.name
   storage_account_access_key = azurerm_storage_account.func_internal.primary_access_key
+  https_only                 = true
 
   identity {
     type = "SystemAssigned"
   }
 
   site_config {
+    minimum_tls_version = "1.2"
     application_stack {
       python_version = "3.11"
     }
