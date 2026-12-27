@@ -65,7 +65,7 @@ is a data change.
 What this fork adds beyond the starter:
 
 - Three Audit policies: Key Vault purge protection, App Service TLS 1.2, NSG SSH/RDP
-  from the internet
+  from the internet, with matching Conftest rules in `policy/main/`
 - A Key Vault configuration collector and a `keyvaults` Cosmos container
 - Two FAFO KQL queries in `queries/`
 - An OSCAL SSP generator that reads Cosmos only

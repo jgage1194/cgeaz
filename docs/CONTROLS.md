@@ -12,6 +12,7 @@ and it's a first-class criterion on the capstone rubric.
 | `cge-audit-kv-purge-protection` | CP-9, SC-12 |
 | `cge-audit-app-min-tls` | SC-8, SC-13 |
 | `cge-audit-nsg-mgmt-ports` | SC-7, CM-7 |
+| `keyvault.rego` / `app_tls.rego` / `nsg_mgmt.rego` | CP-9, SC-8, SC-7 |
 | Key Vault collector | CM-6, SC-12 |
 | OSCAL SSP | CA-2, PL-2 |
 | Key Vault secret-read query | AU-6, AU-12 |
@@ -64,6 +65,9 @@ and it's a first-class criterion on the capstone rubric.
 | Rule | Mistake it makes unmergeable | CSF 2.0 |
 |---|---|---|
 | `storage.rego` | Pipeline storage below the pipeline's own standard | PR.DS |
+| `keyvault.rego` | Pipeline Key Vault without purge protection | PR.DS |
+| `app_tls.rego` | Pipeline app or Function below TLS 1.2 | PR.DS |
+| `nsg_mgmt.rego` | Pipeline NSG opens SSH/RDP to the internet | PR.IR |
 | `policy_identity.rego` | Remediation that silently never runs | PR.PS |
 | `broad_roles.rego` | Owner/Contributor grants in governance code | PR.AA |
 | `drift.yml` + KQL tripwire | Out-of-band change going unnoticed | DE.CM, DE.AE |
