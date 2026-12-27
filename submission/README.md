@@ -13,7 +13,8 @@ submission/
   run-history.json          timer run history
   worm-denied.json          the blocked delete
   gate-denied.json          Federal Conftest gate failures and the blocked merge
-  policy-compliance.json    live Azure Policy results for the Federal Audit controls
+  nsg-denied.json           Azure Policy Deny of a new SSH-from-Internet NSG rule
+  policy-compliance.json    live Azure Policy results for the Federal controls
 ```
 
 ## Capture
@@ -42,5 +43,6 @@ invocation times. Write `worm-denied.json` from the Lab 4 delete that fails with
 
 `gate-denied.json` records the do-not-merge pull request that attempted a Key Vault
 without purge protection, TLS 1.0 on the reporter, and SSH/RDP open to the internet.
-Required checks failed and GitHub refused the merge. `policy-compliance.json` records
-the live Audit findings for the seed vault, TLS 1.0 web app, and open NSG rule.
+Required checks failed and GitHub refused the merge. `nsg-denied.json` records the
+live Azure Policy Deny of a new SSH-from-Internet rule. `policy-compliance.json`
+records the live findings for the seed vault, TLS 1.0 web app, and open NSG rule.

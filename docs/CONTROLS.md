@@ -28,7 +28,7 @@ and it's a first-class criterion on the capstone rubric.
 | `cge-dine-storage-diagnostics` (DeployIfNotExists) | Logging that enforces its own coverage | PR.PS, DE.CM |
 | `cge-audit-kv-purge-protection` (Audit) | Vault keys and secrets cannot be purged | PR.DS, PR.IR |
 | `cge-audit-app-min-tls` (Audit) | App Service TLS floor at 1.2 | PR.DS |
-| `cge-audit-nsg-mgmt-ports` (Audit) | SSH/RDP not open to the internet | PR.IR, PR.PS |
+| `cge-audit-nsg-mgmt-ports` (Deny) | SSH/RDP not open to the internet | PR.IR, PR.PS |
 | Remediation identity (user-assigned, whitelist roles) | Every automated change has a named, auditable author | PR.AA, GV.RR |
 | Log Analytics workspace + Activity Log routing | Central audit trail beyond the 90-day default | DE.CM, PR.PS |
 

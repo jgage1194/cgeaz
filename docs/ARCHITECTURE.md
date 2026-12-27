@@ -139,8 +139,9 @@ The boundaries that matter:
 
 **The pipeline on the environment.** Policy assignments at the sandbox management
 group inherit to every current and future subscription. Effects are deliberate:
-Audit for the tag rule (onboarding), Deny for public blob (earned), DeployIfNotExists
-for diagnostics (logging that enforces its own coverage). Stage 06 adds a Modify
+Audit for the tag rule (onboarding), Deny for public blob and internet SSH/RDP
+(earned), Audit for Key Vault purge protection and TLS 1.2 (inventory first),
+DeployIfNotExists for diagnostics (logging that enforces its own coverage). Stage 06 adds a Modify
 effect on an escalation ladder wired to one variable — `audit` → `dry-run` → `enforce`
 — where each step up is a reviewed one-line diff and dry-run keeps a human at the
 remediation-task approval.
@@ -162,22 +163,72 @@ reads the 800-53 crosswalk.
 
 ### Framework choice
 
+FAFO has three buyers on the table: a hospital network that wants HIPAA evidence,
+enterprise buyers that want SOC 2, and a federal pilot that wants NIST SP 800-53
+artifacts, machine-readable preferred. This fork takes the Federal track.
+
+The federal ask is the one that names both the catalog and the artifact. 800-53
+Rev 5 is a control catalog with stable IDs. The `mappings` container can join a
+stored finding to `sc-8` or `cp-9` the same way it already joins CSF 2.0. The
+weekly SSP is OSCAL 1.1.2, so the prime can ingest the package instead of
+retyping a questionnaire. SAR and POA&M stay; the SSP is the extra report that
+track requires.
+
+SOC 2 and HIPAA are real requirements for the other two deals. They are a poor
+fit as the *first* catalog this sandbox can defend.
+
+SOC 2 is an attestation over a period. Trust Services Criteria such as CC6 and
+CC7 need access reviews, change tickets, vendor reviews, and operating
+effectiveness across months. This pipeline can feed those later: WORM reports,
+identity split, drift, and the Key Vault secret-read query are already the kind
+of evidence a SOC 2 auditor asks for. A SOC 2 report generated from one
+subscription of Defender assessments would overclaim.
+
+HIPAA is scoped to ePHI. The Security Rule wants administrative, physical, and
+technical safeguards around that data: BAAs, workforce sanctions, a designated
+privacy officer, contingency plans that name the systems that hold PHI. The
+seed estate has a Key Vault, an NSG, and a TLS 1.0 web app. It has no ePHI
+inventory. Mapping those findings to HIPAA citations would look complete and
+still leave the actual HIPAA question unanswered.
+
+800-53 is also the catalog the other two frameworks already sit on. A later
+SOC 2 or HIPAA view is another `frameworkId` and another set of mapping rows.
+The collector does not change. CSF 2.0 stays in the store because the rubric
+maps `CONTROLS.md` to CSF; 800-53 is the second catalog, not a replacement.
+
+The technical findings this estate actually produces line up with Rev 5
+controls the pipeline can observe: public blob and open management ports to
+SC-7 and AC-3, TLS and HTTPS to SC-8 and SC-13, Key Vault purge protection to
+CP-9 and SC-12, diagnostics to AU-2 and AU-12, Defender coverage to RA-5 and
+SI-4. Those rows live in `labs/04-evidence/seed_federal.py`.
+
 FedRAMP Moderate shape means the SSP imports the official Moderate profile, sets
 `security-sensitivity-level` to moderate, and writes implemented-requirement rows
-for the 800-53 controls this pipeline can evidence. It is not a FedRAMP
-authorization package.
+for the 800-53 controls this pipeline can evidence. The catalog subset is the
+controls this collector and these policies can speak to. It is not a FedRAMP
+authorization package, and it is not an ATO.
 
 ### Policies added
 
-All three are Audit, assigned through the existing `cge-grc-baseline` initiative at
-`mg-grc-sandbox`. Effect is parameterized so escalation is a reviewed variable
-change. None of them remediates, so they do not widen the remediation identity.
+Assigned through the existing `cge-grc-baseline` initiative at `mg-grc-sandbox`.
+Effect is parameterized so escalation is a reviewed variable change. None of
+them remediates, so they do not widen the remediation identity.
 
-| Policy | Alias | Why Audit |
-|---|---|---|
-| `cge-audit-kv-purge-protection` | `Microsoft.KeyVault/vaults/enablePurgeProtection` | Purge protection cannot be turned off once enabled |
-| `cge-audit-app-min-tls` | Child alias `Microsoft.Web/sites/config/minTlsVersion` on config `web` | Inventory first; the seed app is deliberately TLS 1.0 |
-| `cge-audit-nsg-mgmt-ports` | Child alias `Microsoft.Network/networkSecurityGroups/securityRules` for access, direction, source, and both port forms | Records 22/3389 from Internet without dropping traffic |
+NSG management ports earned Deny. Opening 22 or 3389 to the internet is a
+clear-cut boundary failure, the same class as public blob access. Deny blocks
+the next write of that rule. It does not close `nsg-fafo-open`; that finding
+stays on the POA&M until an owner remediates it.
+
+Key Vault purge protection stays Audit because turning purge protection on
+cannot be undone. TLS stays Audit because the seed web app is deliberately
+TLS 1.0, and Deny would reject config writes on that app while it is still
+being inventoried.
+
+| Policy | Effect | Alias | Why this effect |
+|---|---|---|---|
+| `cge-audit-kv-purge-protection` | Audit | `Microsoft.KeyVault/vaults/enablePurgeProtection` | Purge protection cannot be turned off once enabled |
+| `cge-audit-app-min-tls` | Audit | Child alias `Microsoft.Web/sites/config/minTlsVersion` on config `web` | Inventory first; the seed app is deliberately TLS 1.0 |
+| `cge-audit-nsg-mgmt-ports` | Deny | Child alias `Microsoft.Network/networkSecurityGroups/securityRules` for access, direction, source, and both port forms | New 22/3389-from-Internet rules are rejected; existing open rules stay until closed |
 
 Blast radius for each definition is in the comment block above the resource in
 `stages/01-foundation/policies.tf`. Rollback is set the matching `*_policy_effect`

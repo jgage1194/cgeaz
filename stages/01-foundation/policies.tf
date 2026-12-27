@@ -209,9 +209,12 @@ resource "azurerm_policy_definition" "app_min_tls" {
 # destinationPortRanges (plural); a parent-NSG count that used equals on that
 # array required every port to be 22, so the seed rule ["22","3389"] looked
 # Compliant. Count any matching port instead. Source covers *, Internet, 0.0.0.0/0.
-# blast radius: Audit records open management ports. Deny would block NSG writes
-# that keep those rules. No packets are dropped until the effect is Deny.
-# rollback: set nsg_mgmt_policy_effect to Disabled and apply.
+# blast radius: Deny rejects a create or update of an inbound Allow rule that
+# opens 22, 3389, or * from *, Internet, or 0.0.0.0/0. Existing open rules stay
+# until an owner closes them; Deny does not rewrite the NSG and does not drop
+# packets on a rule that is already there. KV purge and TLS stay Audit: purge
+# protection is irreversible, and the seed web app is deliberately TLS 1.0.
+# rollback: set nsg_mgmt_policy_effect to Audit or Disabled and apply.
 resource "azurerm_policy_definition" "nsg_mgmt_ports" {
   name                = "cge-audit-nsg-mgmt-ports"
   display_name        = "NSGs must not allow SSH or RDP from the internet"
@@ -223,7 +226,7 @@ resource "azurerm_policy_definition" "nsg_mgmt_ports" {
     effect = {
       type          = "String"
       allowedValues = ["Audit", "Deny", "Disabled"]
-      defaultValue  = "Audit"
+      defaultValue  = "Deny"
     }
   })
 
@@ -297,7 +300,7 @@ resource "azurerm_management_group_policy_set_definition" "grc_baseline" {
     publicBlobEffect = { type = "String", defaultValue = "Deny" }
     kvPurgeEffect    = { type = "String", defaultValue = "Audit" }
     appTlsEffect     = { type = "String", defaultValue = "Audit" }
-    nsgMgmtEffect    = { type = "String", defaultValue = "Audit" }
+    nsgMgmtEffect    = { type = "String", defaultValue = "Deny" }
     workspaceId      = { type = "String" }
   })
 

@@ -1,13 +1,13 @@
 {
   "capturedAt": "2026-12-27T20:23:47Z",
-  "purpose": "Live Azure Policy results for the three Federal Audit controls after an on-demand scan. These policies record violations. They do not deny the write. The Conftest gate is what blocks a merge.",
+  "purpose": "Live Azure Policy results for the three Federal controls after an on-demand scan. Key Vault purge protection and TLS stay Audit. NSG management ports are Deny; the blocked write is in nsg-denied.json.",
   "assignment": {
     "name": "cge-grc-baseline",
     "scope": "/providers/Microsoft.Management/managementGroups/mg-grc-sandbox",
     "effects": {
       "kvPurgeEffect": "Audit",
       "appTlsEffect": "Audit",
-      "nsgMgmtEffect": "Audit",
+      "nsgMgmtEffect": "Deny",
       "publicBlobEffect": "Deny"
     }
   },
@@ -62,7 +62,7 @@
     },
     {
       "policy": "cge-audit-nsg-mgmt-ports",
-      "effect": "Audit",
+      "effect": "Deny",
       "resource": "nsg-fafo-open/securityRules/allow-mgmt-from-internet",
       "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-fafo-legacy/providers/microsoft.network/networksecuritygroups/nsg-fafo-open/securityrules/allow-mgmt-from-internet",
       "observed": {
@@ -78,6 +78,7 @@
   "notes": [
     "TLS is evaluated on Microsoft.Web/sites/config named web. Older Microsoft.Web/sites rows can linger from the previous definition and are not the current evaluation.",
     "NSG is evaluated on the child securityRules resource so a rule with destinationPortRanges [\"22\",\"3389\"] is NonCompliant.",
+    "NSG Deny rejects a new open management-port rule. The existing seed rule stays NonCompliant until an owner closes it.",
     "Public blob access remains Deny and is proven separately by the Lab 6 gate test."
   ]
 }
