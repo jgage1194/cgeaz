@@ -131,7 +131,7 @@ def generate_sar() -> dict:
     cosmos, blobs = _clients()
     run_id, collected_at = _latest_run(cosmos)
     findings = _unhealthy(cosmos, run_id) if run_id else []
-    by_severity = Counter(f.get("severity") or "Unknown" for f in findings)
+    by_severity = Counter(f.get("severity") or "Unspecified" for f in findings)
 
     lines = [
         "# Security Assessment Report (SAR)",
@@ -147,7 +147,7 @@ def generate_sar() -> dict:
     for f in sorted(findings, key=lambda x: x.get("severity") or ""):
         lines += [
             f"### {f.get('displayName')}",
-            f"- Severity: {f.get('severity')}",
+            f"- Severity: {f.get('severity') or 'Unspecified'}",
             f"- Resource: `{f.get('resourceId')}`",
             f"- Assessment ID: `{f.get('assessmentId')}` (trace: query the assessments container)",
             "",
@@ -302,7 +302,7 @@ def generate_ssp() -> dict:
                 "roles": [{"id": "grc-engineer", "title": "GRC Engineer"}],
                 "remarks": (
                     "Generated from the evidence store only. "
-                    f"assessments runId={assess_run}; keyvaults runId={vault_run}."
+                    f"assessments run {assess_run}; keyvaults run {vault_run}."
                 ),
             },
             "import-profile": {"href": FEDRAMP_MODERATE_PROFILE},

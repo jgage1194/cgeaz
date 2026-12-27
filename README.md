@@ -1,4 +1,4 @@
-# CGE-AZ Pipeline Starter
+# CGE-AZ Capstone Pipeline
 
 The lab and capstone repo for **CGE-AZ: Certified GRC Engineer — Azure Specialty**
 (GRC Engineering Club Training Academy).
@@ -37,13 +37,16 @@ functions/  the collector and report generators (Python, timer-triggered, manage
 labs/       the six lab guides + helper scripts
 policy/     OPA/conftest rules that gate this repo's own changes
 docs/       setup guide, architecture, control mappings, validation log
+queries/    FAFO KQL saved into Log Analytics
+submission/ evidence package the grader can read without Azure access
 .github/    the compliance gate (PR) and drift detection (nightly)
 ```
 
 ## The rules the repo lives by
 
-- **Discovers first, then acts.** Stage one changes nothing; activation closes only
-  the measured gap.
+- **Discovers first, then acts.** Stage 02 reads every Defender plan tier before it
+  writes. Activation keeps the full baseline at Standard so a later drift back to
+  Free is corrected; the gap map is the `activation_needed` output.
 - **Collect once.** One assessment document serves every framework through the
   mappings crosswalk.
 - **Reports read from Cosmos only.** Every number is a fact with a receipt.
@@ -71,19 +74,67 @@ What this fork adds beyond the starter:
 - An OSCAL SSP generator that reads Cosmos only
 - `submission/` as the evidence package the grader can read without Azure access
 
-Deploy order from an empty subscription is unchanged: bootstrap state, then stages
-01 → 02 → 03 → 04 → 06. Function apps in this subscription run in `westus3` because
-consumption quota is regional. After stage 03, seed catalogs:
+## Deploy from an empty subscription
+
+Do [docs/SETUP.md](docs/SETUP.md) first: `az login`, register providers, and probe
+Function quota. Then, from the repo root:
 
 ```bash
+az login
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+export TF_VAR_owner_email=you@example.com
+
+./labs/03-foundation/bootstrap.sh
+export TF_VAR_state_storage_account=$(awk '/storage_account_name/ {print $3}' labs/03-foundation/backend.hcl | tr -d '"')
+```
+
+Stage 01 adopts the Lab 1–2 management groups, sandbox resource group, and Log
+Analytics workspace. On a truly empty subscription, create those with Labs 1–2
+first, or apply stage 01 and import if the names already exist. Then:
+
+```bash
+# 01 foundation
+cd stages/01-foundation
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
+cd ../..
+
+# 02 activation — discovers Defender tiers, then keeps the baseline at Standard
+cd stages/02-activation
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
+cd ../..
+
+./seed-estate.sh
+
+# 03 evidence store — Function apps in this subscription run in westus3
+cd stages/03-evidence-store
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
+cd ../..
+
+# zip-deploy the collector (labs/04-evidence step 2), then seed catalogs
 export COSMOS_ENDPOINT=$(cd stages/03-evidence-store && terraform output -raw cosmos_endpoint)
 python3 labs/04-evidence/seed_frameworks.py
 python3 labs/04-evidence/seed_federal.py
+
+# 04 reporting, then zip-deploy functions/reports (labs/05-reports)
+cd stages/04-reporting
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
+cd ../..
+
+# 06 enforcement defaults to dry-run; a human still approves remediation tasks
+cd stages/06-enforcement
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
 ```
 
-Rubric: `docs/RUBRIC.md`. Stage 5 is optional. `./seed-estate.sh` plants the FAFO
-findings; `./seed-estate.sh --teardown` removes them after the score is back.
-Capture `submission/` before teardown — the grader cannot log in.
+Leave the collector (05:00 UTC), POA&M (06:00 UTC), SAR (Mondays 07:00 UTC), SSP
+(Mondays 07:30 UTC), and drift workflow (08:00 UTC) running so history accumulates.
+Capture `submission/` before teardown — the grader cannot log in. Stage 5 is
+optional. Rubric: `docs/RUBRIC.md`. `./seed-estate.sh --teardown` removes the FAFO
+findings after the score is back.
 
 ---
 

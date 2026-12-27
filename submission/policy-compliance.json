@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-27T20:23:47Z",
+  "purpose": "Live Azure Policy results for the three Federal Audit controls after an on-demand scan. These policies record violations. They do not deny the write. The Conftest gate is what blocks a merge.",
+  "assignment": {
+    "name": "cge-grc-baseline",
+    "scope": "/providers/Microsoft.Management/managementGroups/mg-grc-sandbox",
+    "effects": {
+      "kvPurgeEffect": "Audit",
+      "appTlsEffect": "Audit",
+      "nsgMgmtEffect": "Audit",
+      "publicBlobEffect": "Deny"
+    }
+  },
+  "findings": [
+    {
+      "policy": "cge-audit-kv-purge-protection",
+      "effect": "Audit",
+      "resource": "kv-fafo-b82055",
+      "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-fafo-prod/providers/microsoft.keyvault/vaults/kv-fafo-b82055",
+      "observed": {
+        "enablePurgeProtection": null,
+        "enableSoftDelete": true
+      },
+      "complianceState": "NonCompliant",
+      "timestamp": "2026-12-27T20:17:10.652329+00:00"
+    },
+    {
+      "policy": "cge-audit-app-min-tls",
+      "effect": "Audit",
+      "resource": "app-fafo-b82055/config/web",
+      "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-fafo-prod/providers/microsoft.web/sites/app-fafo-b82055/config/web",
+      "observed": {
+        "minTlsVersion": "1.0",
+        "httpsOnly": false
+      },
+      "complianceState": "NonCompliant",
+      "timestamp": "2026-12-27T20:17:15.235453+00:00"
+    },
+    {
+      "policy": "cge-audit-app-min-tls",
+      "effect": "Audit",
+      "resource": "func-grc-collectors-s0mdnm/config/web",
+      "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-collectors-s0mdnm/config/web",
+      "observed": {
+        "minTlsVersion": "1.2",
+        "httpsOnly": true
+      },
+      "complianceState": "Compliant",
+      "timestamp": "2026-12-27T20:17:15.385718+00:00"
+    },
+    {
+      "policy": "cge-audit-app-min-tls",
+      "effect": "Audit",
+      "resource": "func-grc-reporting-vuijkl/config/web",
+      "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-grc-evidence-dev/providers/microsoft.web/sites/func-grc-reporting-vuijkl/config/web",
+      "observed": {
+        "minTlsVersion": "1.2",
+        "httpsOnly": true
+      },
+      "complianceState": "Compliant",
+      "timestamp": "2026-12-27T20:17:15.369757+00:00"
+    },
+    {
+      "policy": "cge-audit-nsg-mgmt-ports",
+      "effect": "Audit",
+      "resource": "nsg-fafo-open/securityRules/allow-mgmt-from-internet",
+      "resourceId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourcegroups/rg-fafo-legacy/providers/microsoft.network/networksecuritygroups/nsg-fafo-open/securityrules/allow-mgmt-from-internet",
+      "observed": {
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourceAddressPrefix": "Internet",
+        "destinationPortRanges": ["22", "3389"]
+      },
+      "complianceState": "NonCompliant",
+      "timestamp": "2026-12-27T20:17:11.843192+00:00"
+    }
+  ],
+  "notes": [
+    "TLS is evaluated on Microsoft.Web/sites/config named web. Older Microsoft.Web/sites rows can linger from the previous definition and are not the current evaluation.",
+    "NSG is evaluated on the child securityRules resource so a rule with destinationPortRanges [\"22\",\"3389\"] is NonCompliant.",
+    "Public blob access remains Deny and is proven separately by the Lab 6 gate test."
+  ]
+}

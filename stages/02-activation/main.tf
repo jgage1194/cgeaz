@@ -69,6 +69,9 @@ locals {
 # to Free, which is precisely what course cleanup wants.
 # ---------------------------------------------------------------------------
 
+# Manage the full baseline, not only local.activation_needed. If for_each keyed
+# on the live gap, the next plan would destroy the pricing resource Terraform
+# had just set to Standard. Discovery still runs first; the gap is an output.
 resource "azurerm_security_center_subscription_pricing" "baseline" {
   for_each = var.baseline_plans
 

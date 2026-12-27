@@ -166,6 +166,9 @@ resource "azurerm_policy_definition" "kv_purge_protection" {
 }
 
 # --- 5. App Service minimum TLS 1.2 (FedRAMP Moderate SC-8) ---
+# minTlsVersion lives on the sites/config child named web, not on the site
+# resource. Reading siteConfig.minTlsVersion marked every app NonCompliant,
+# including Function apps already at 1.2. Built-in TLS policies use this child.
 # blast radius: Audit flags apps whose HTTPS floor is TLS 1.0/1.1. Deny would
 # reject config writes on those apps, including the FAFO seed web app.
 # rollback: set app_tls_policy_effect to Disabled and apply.
@@ -173,7 +176,7 @@ resource "azurerm_policy_definition" "app_min_tls" {
   name                = "cge-audit-app-min-tls"
   display_name        = "App Service apps must use TLS 1.2 or higher"
   policy_type         = "Custom"
-  mode                = "Indexed"
+  mode                = "All"
   management_group_id = azurerm_management_group.sandbox.id
 
   parameters = jsonencode({
@@ -187,11 +190,12 @@ resource "azurerm_policy_definition" "app_min_tls" {
   policy_rule = jsonencode({
     if = {
       allOf = [
-        { field = "type", equals = "Microsoft.Web/sites" },
+        { field = "type", equals = "Microsoft.Web/sites/config" },
+        { field = "name", equals = "web" },
         {
           anyOf = [
-            { field = "Microsoft.Web/sites/siteConfig.minTlsVersion", exists = "false" },
-            { field = "Microsoft.Web/sites/siteConfig.minTlsVersion", in = ["1.0", "1.1"] }
+            { field = "Microsoft.Web/sites/config/minTlsVersion", exists = "false" },
+            { field = "Microsoft.Web/sites/config/minTlsVersion", in = ["1.0", "1.1"] }
           ]
         }
       ]
@@ -201,8 +205,10 @@ resource "azurerm_policy_definition" "app_min_tls" {
 }
 
 # --- 6. NSGs must not expose SSH/RDP to the internet (FedRAMP Moderate SC-7) ---
-# Alias paths cover both destinationPortRange and destinationPortRanges because
-# the seed rule uses the plural form. Source covers *, Internet, and 0.0.0.0/0.
+# Evaluate the child securityRules resource. az nsg rule create writes
+# destinationPortRanges (plural); a parent-NSG count that used equals on that
+# array required every port to be 22, so the seed rule ["22","3389"] looked
+# Compliant. Count any matching port instead. Source covers *, Internet, 0.0.0.0/0.
 # blast radius: Audit records open management ports. Deny would block NSG writes
 # that keep those rules. No packets are dropped until the effect is Deny.
 # rollback: set nsg_mgmt_policy_effect to Disabled and apply.
@@ -224,52 +230,53 @@ resource "azurerm_policy_definition" "nsg_mgmt_ports" {
   policy_rule = jsonencode({
     if = {
       allOf = [
-        { field = "type", equals = "Microsoft.Network/networkSecurityGroups" },
         {
-          count = {
-            field = "Microsoft.Network/networkSecurityGroups/securityRules[*]"
-            where = {
-              allOf = [
-                {
-                  field  = "Microsoft.Network/networkSecurityGroups/securityRules[*].access"
-                  equals = "Allow"
-                },
-                {
-                  field  = "Microsoft.Network/networkSecurityGroups/securityRules[*].direction"
-                  equals = "Inbound"
-                },
-                {
-                  anyOf = [
-                    {
-                      field = "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix"
-                      in    = ["*", "Internet", "0.0.0.0/0", "/0"]
-                    },
-                    {
-                      field = "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]"
-                      in    = ["*", "Internet", "0.0.0.0/0"]
-                    }
-                  ]
-                },
-                {
-                  anyOf = [
-                    {
-                      field = "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange"
-                      in    = ["*", "22", "3389"]
-                    },
-                    {
-                      field  = "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]"
-                      equals = "22"
-                    },
-                    {
-                      field  = "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]"
-                      equals = "3389"
-                    }
-                  ]
+          field  = "type"
+          equals = "Microsoft.Network/networkSecurityGroups/securityRules"
+        },
+        {
+          field  = "Microsoft.Network/networkSecurityGroups/securityRules/access"
+          equals = "Allow"
+        },
+        {
+          field  = "Microsoft.Network/networkSecurityGroups/securityRules/direction"
+          equals = "Inbound"
+        },
+        {
+          anyOf = [
+            {
+              field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix"
+              in    = ["*", "Internet", "0.0.0.0/0", "/0"]
+            },
+            {
+              count = {
+                field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]"
+                where = {
+                  field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]"
+                  in    = ["*", "Internet", "0.0.0.0/0"]
                 }
-              ]
+              }
+              greater = 0
             }
-          }
-          greater = 0
+          ]
+        },
+        {
+          anyOf = [
+            {
+              field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange"
+              in    = ["*", "22", "3389"]
+            },
+            {
+              count = {
+                field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]"
+                where = {
+                  field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]"
+                  in    = ["*", "22", "3389"]
+                }
+              }
+              greater = 0
+            }
+          ]
         }
       ]
     }

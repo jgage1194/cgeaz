@@ -76,7 +76,7 @@ def _collect_assessments() -> dict:
                 "displayName": props.get("displayName"),
                 "status": props.get("status", {}).get("code"),
                 "statusCause": props.get("status", {}).get("cause"),
-                "severity": props.get("metadata", {}).get("severity"),
+                "severity": props.get("metadata", {}).get("severity") or "Unspecified",
                 "categories": props.get("metadata", {}).get("categories"),
                 "resourceId": resource_id,
                 "collectedAt": collected_at,
