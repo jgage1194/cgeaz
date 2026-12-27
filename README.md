@@ -60,15 +60,20 @@ submission/ evidence package the grader can read without Azure access
 ## Capstone
 
 This fork is the CGE-AZ capstone: the starter pipeline plus a Federal framework
-track. FAFO's federal pilot wants machine-readable NIST SP 800-53 artifacts, so
-evidence is collected once, crosswalked to 800-53 Rev 5, and reported as an OSCAL
-1.1.2 SSP in FedRAMP Moderate shape. CSF 2.0 stays in the store; adding a framework
-is a data change.
+track. FAFO has three buyers: HIPAA for a hospital network, SOC 2 for enterprise
+buyers, and NIST SP 800-53 artifacts for a federal pilot. The federal ask names
+both the catalog and the artifact, so evidence is collected once, crosswalked to
+800-53 Rev 5, and reported as an OSCAL 1.1.2 SSP in FedRAMP Moderate shape.
+SOC 2 and HIPAA stay future mapping rows: this sandbox can evidence technical
+800-53 controls, and it cannot honestly produce a SOC 2 attestation or a HIPAA
+ePHI assessment. CSF 2.0 stays in the store; adding a framework is a data
+change. The longer rationale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 What this fork adds beyond the starter:
 
-- Three Audit policies: Key Vault purge protection, App Service TLS 1.2, NSG SSH/RDP
-  from the internet, with matching Conftest rules in `policy/main/`
+- Three Federal policies: Key Vault purge protection and App Service TLS 1.2 on
+  Audit, NSG SSH/RDP from the internet on Deny, with matching Conftest rules in
+  `policy/main/`
 - A Key Vault configuration collector and a `keyvaults` Cosmos container
 - Two FAFO KQL queries in `queries/`
 - An OSCAL SSP generator that reads Cosmos only

@@ -56,9 +56,9 @@ variable "app_tls_policy_effect" {
 }
 
 variable "nsg_mgmt_policy_effect" {
-  description = "Effect for NSG rules that open SSH/RDP to the internet. Audit first; Deny after owners close the holes."
+  description = "Effect for NSG rules that open SSH/RDP to the internet. This one has earned Deny."
   type        = string
-  default     = "Audit"
+  default     = "Deny"
   validation {
     condition     = contains(["Audit", "Deny", "Disabled"], var.nsg_mgmt_policy_effect)
     error_message = "nsg_mgmt_policy_effect must be Audit, Deny, or Disabled."

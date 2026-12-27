@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-27T20:38:00Z",
+  "purpose": "Proof that cge-audit-nsg-mgmt-ports is on Deny. Azure rejected a new inbound SSH rule from the internet.",
+  "policy": "cge-audit-nsg-mgmt-ports",
+  "assignment": "cge-grc-baseline",
+  "effect": "Deny",
+  "attempt": {
+    "resourceGroup": "rg-grc-sandbox-dev",
+    "nsg": "nsg-deny-proof",
+    "rule": "allow-ssh-from-internet",
+    "direction": "Inbound",
+    "access": "Allow",
+    "sourceAddressPrefix": "Internet",
+    "destinationPortRanges": ["22"]
+  },
+  "result": {
+    "blocked": true,
+    "exitCode": 1,
+    "errorCode": "RequestDisallowedByPolicy",
+    "error": "Resource 'allow-ssh-from-internet' was disallowed by policy."
+  },
+  "allowedControl": {
+    "rule": "allow-https-from-vnet",
+    "sourceAddressPrefix": "VirtualNetwork",
+    "destinationPortRange": "443",
+    "created": true
+  },
+  "cleanup": "nsg-deny-proof deleted after the test"
+}
