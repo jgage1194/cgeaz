@@ -54,6 +54,7 @@ resource "azurerm_linux_function_app" "reporting" {
   }
 
   site_config {
+    minimum_tls_version = "1.0" # gate test only: do not merge
     application_stack {
       python_version = "3.11"
     }
