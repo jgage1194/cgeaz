@@ -176,7 +176,7 @@ change. None of them remediates, so they do not widen the remediation identity.
 | Policy | Alias | Why Audit |
 |---|---|---|
 | `cge-audit-kv-purge-protection` | `Microsoft.KeyVault/vaults/enablePurgeProtection` | Purge protection cannot be turned off once enabled |
-| `cge-audit-app-min-tls` | `Microsoft.Web/sites/siteConfig.minTlsVersion` | Inventory first; the seed app is deliberately TLS 1.0 |
+| `cge-audit-app-min-tls` | Child alias `Microsoft.Web/sites/config/minTlsVersion` on config `web` | Inventory first; the seed app is deliberately TLS 1.0 |
 | `cge-audit-nsg-mgmt-ports` | Child alias `Microsoft.Network/networkSecurityGroups/securityRules` for access, direction, source, and both port forms | Records 22/3389 from Internet without dropping traffic |
 
 Blast radius for each definition is in the comment block above the resource in

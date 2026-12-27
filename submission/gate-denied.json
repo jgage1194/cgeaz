@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-27T20:23:47Z",
+  "purpose": "Proof that the Federal Conftest rules block a non-compliant plan, and that GitHub refuses the merge.",
+  "pullRequest": "https://github.com/jgage1194/cgeaz/pull/5",
+  "branch": "gate-test-federal-controls",
+  "base": "main",
+  "workflowRun": "https://github.com/jgage1194/cgeaz/actions/runs/52163356503",
+  "mergeAttempt": {
+    "command": "gh pr merge 5 --repo jgage1194/cgeaz --merge",
+    "result": "rejected",
+    "message": "Pull request jgage1194/cgeaz#5 is not mergeable: the base branch policy prohibits the merge.",
+    "mergeStateStatus": "BLOCKED"
+  },
+  "closedUnmerged": true,
+  "closedAt": "2026-12-27T20:24:02Z",
+  "requiredChecks": [
+    "gate (01-foundation)",
+    "gate (03-evidence-store)",
+    "gate (04-reporting)",
+    "gate (06-enforcement)"
+  ],
+  "attempts": [
+    {
+      "control": "Key Vault purge protection",
+      "change": "Add azurerm_key_vault.gate_test with purge_protection_enabled = false",
+      "file": "stages/01-foundation/gate_test_federal.tf",
+      "stage": "01-foundation",
+      "check": "gate (01-foundation)",
+      "result": "FAIL",
+      "message": "azurerm_key_vault.gate_test: Key Vaults must enable purge protection"
+    },
+    {
+      "control": "NSG SSH/RDP from the internet",
+      "change": "Add azurerm_network_security_rule.gate_test_ssh_rdp allowing 22 and 3389 from Internet",
+      "file": "stages/01-foundation/gate_test_federal.tf",
+      "stage": "01-foundation",
+      "check": "gate (01-foundation)",
+      "result": "FAIL",
+      "message": "azurerm_network_security_rule.gate_test_ssh_rdp: NSG rules must not allow SSH or RDP from the internet"
+    },
+    {
+      "control": "App Service minimum TLS 1.2",
+      "change": "Set azurerm_linux_function_app.reporting site_config.minimum_tls_version to 1.0",
+      "file": "stages/04-reporting/main.tf",
+      "stage": "04-reporting",
+      "check": "gate (04-reporting)",
+      "result": "FAIL",
+      "message": "azurerm_linux_function_app.reporting: minimum TLS must be 1.2 or higher, got 1.0"
+    }
+  ],
+  "cleanStages": [
+    {
+      "stage": "03-evidence-store",
+      "check": "gate (03-evidence-store)",
+      "result": "PASS",
+      "message": "9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions"
+    },
+    {
+      "stage": "06-enforcement",
+      "check": "gate (06-enforcement)",
+      "result": "PASS",
+      "message": "9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions"
+    }
+  ],
+  "localConftest": {
+    "kvBad": {
+      "result": "FAIL",
+      "message": "azurerm_key_vault.gate_test: Key Vaults must enable purge protection"
+    },
+    "tlsBad": {
+      "result": "FAIL",
+      "message": "azurerm_linux_function_app.reporting: minimum TLS must be 1.2 or higher, got 1.0"
+    },
+    "nsgBad": {
+      "result": "FAIL",
+      "message": "azurerm_network_security_rule.gate_test_ssh_rdp: NSG rules must not allow SSH or RDP from the internet"
+    },
+    "cleanPlan": {
+      "result": "PASS",
+      "message": "9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions"
+    }
+  }
+}
