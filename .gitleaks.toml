@@ -1,0 +1,10 @@
+title = "cgeaz"
+
+# gitleaks detect scans git history. Commit 7174e51 stored an SSP remarks line
+# "keyvaults runId=<uuid>". The generic-api-key rule treated that collection
+# run ID as a credential. The UUID is evidence lineage, not a secret.
+[allowlist]
+description = "Cosmos collection run IDs mistaken for API keys"
+regexes = [
+  '''keyvaults runId=[0-9a-fA-F-]{36}''',
+]

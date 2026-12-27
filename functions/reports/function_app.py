@@ -302,7 +302,7 @@ def generate_ssp() -> dict:
                 "roles": [{"id": "grc-engineer", "title": "GRC Engineer"}],
                 "remarks": (
                     "Generated from the evidence store only. "
-                    f"assessments runId={assess_run}; keyvaults runId={vault_run}."
+                    f"assessments run {assess_run}; keyvaults run {vault_run}."
                 ),
             },
             "import-profile": {"href": FEDRAMP_MODERATE_PROFILE},

@@ -12,7 +12,7 @@
           "title": "GRC Engineer"
         }
       ],
-      "remarks": "Generated from the evidence store only. assessments runId=93d58d77-322f-47d2-97ac-f88ec87ec96d; keyvaults runId=c3211c15-b14f-4018-87ef-547b9a0d939c."
+      "remarks": "Generated from the evidence store only. assessments run 93d58d77-322f-47d2-97ac-f88ec87ec96d; keyvaults run c3211c15-b14f-4018-87ef-547b9a0d939c."
     },
     "import-profile": {
       "href": "https://raw.githubusercontent.com/GSA/fedramp-automation/master/dist/content/rev5/baselines/json/FedRAMP_rev5_MODERATE-baseline_profile.json"
