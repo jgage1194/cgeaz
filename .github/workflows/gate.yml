@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [01-foundation, 03-evidence-store, 04-reporting, 06-enforcement]
+        stage: [01-foundation, 03-evidence-store, 04-reporting, 05-narrative, 06-enforcement]
     steps:
       - uses: actions/checkout@v4
 

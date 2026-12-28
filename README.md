@@ -77,6 +77,8 @@ What this fork adds beyond the starter:
 - A Key Vault configuration collector and a `keyvaults` Cosmos container
 - Two FAFO KQL queries in `queries/`
 - An OSCAL SSP generator that reads Cosmos only
+- Stage 05: AI Foundry weekly digest that reads the WORM reports and describes
+  them. The model does not score findings or decide remediation.
 - `submission/` as the evidence package the grader can read without Azure access
 
 ## Deploy from an empty subscription
@@ -129,6 +131,14 @@ terraform init -backend-config=../../labs/03-foundation/backend.hcl
 terraform apply
 cd ../..
 
+# 05 narrative — Foundry digest of the WORM reports; AI describes, never decides
+export TF_VAR_digest_email_to="$TF_VAR_owner_email"
+cd stages/05-narrative
+terraform init -backend-config=../../labs/03-foundation/backend.hcl
+terraform apply
+cd ../..
+# zip-deploy functions/digest the same way as the collector and reporter
+
 # 06 enforcement defaults to dry-run; a human still approves remediation tasks
 cd stages/06-enforcement
 terraform init -backend-config=../../labs/03-foundation/backend.hcl
@@ -136,10 +146,10 @@ terraform apply
 ```
 
 Leave the collector (05:00 UTC), POA&M (06:00 UTC), SAR (Mondays 07:00 UTC), SSP
-(Mondays 07:30 UTC), and drift workflow (08:00 UTC) running so history accumulates.
-Capture `submission/` before teardown — the grader cannot log in. Stage 5 is
-optional. Rubric: `docs/RUBRIC.md`. `./seed-estate.sh --teardown` removes the FAFO
-findings after the score is back.
+(Mondays 07:30 UTC), digest (Mondays 08:00 UTC), and drift workflow (08:00 UTC)
+running so history accumulates. Capture `submission/` before teardown — the
+grader cannot log in. Rubric: `docs/RUBRIC.md`. `./seed-estate.sh --teardown`
+removes the FAFO findings after the score is back.
 
 ---
 

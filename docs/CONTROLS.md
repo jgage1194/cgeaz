@@ -53,6 +53,15 @@ and it's a first-class criterion on the capstone rubric.
 | OSCAL SSP generator (weekly) | FedRAMP Moderate shape SSP from the store only | GV.OV, ID.RA |
 | 800-53 Rev 5 catalog + mappings | Collect once, crosswalk findings to Rev 5 | GV.OV, ID.RA |
 
+## Stage 05 — Narrative
+
+| Component | What it does | CSF 2.0 |
+|---|---|---|
+| AI Foundry `gpt-5-mini` deployment | Writes prose from published reports; local auth off | GV.OV |
+| Digest Function (weekly) | Reads WORM POA&M, SAR, and SSP; writes a digest; never changes a finding | GV.OV, ID.RA |
+| Digest identity | Blob + Foundry + ACS only; no Cosmos, no Defender | PR.AA |
+| Communication Services email | Delivers the digest; mail failure does not erase the WORM artifact | GV.OV |
+
 ## Stage 06 — Enforcement
 
 | Component | What it does | CSF 2.0 |

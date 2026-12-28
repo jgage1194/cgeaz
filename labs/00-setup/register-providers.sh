@@ -27,6 +27,8 @@ NAMESPACES=(
   Microsoft.KeyVault
   Microsoft.Network
   Microsoft.ManagedIdentity
+  Microsoft.CognitiveServices
+  Microsoft.Communication
 )
 
 echo ">> Subscription: $(az account show --query name -o tsv)"

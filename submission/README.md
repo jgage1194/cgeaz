@@ -22,7 +22,7 @@ submission/
 ```bash
 mkdir -p submission/plans submission/reports
 
-for stage in 01-foundation 02-activation 03-evidence-store 04-reporting 06-enforcement; do
+for stage in 01-foundation 02-activation 03-evidence-store 04-reporting 05-narrative 06-enforcement; do
   terraform -chdir="stages/$stage" plan -no-color -input=false \
     > "submission/plans/${stage}.txt"
 done
