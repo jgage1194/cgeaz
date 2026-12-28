@@ -24,8 +24,8 @@ you departed from this one and why.
             ┌──────────────┐                                 ▼
             │ 06 enforce   │                        ┌──────────────────┐
             │ Modify effect│                        │ 05 narrative     │
-            │ audit→dry-run│                        │ (optional) AI    │
-            │ →enforce     │                        │ digest of 04     │
+            │ audit→dry-run│                        │ AI Foundry digest│
+            │ →enforce     │                        │ of 04 WORM       │
             └──────────────┘                        └──────────────────┘
 ```
 
@@ -34,8 +34,9 @@ Each stage is a Terraform root module with its own state file in the shared
 piece that cannot manage itself). The state account is versioned, TLS 1.2, public
 blob access off, and shared-key access off; Terraform talks to it with Azure AD
 (`use_azuread_auth = true`). Stages are applied in number order and destroyed in
-reverse. Stage 05 is a lab, not a stage directory: it reads stage 04's artifacts and
-produces prose; it never decides anything.
+reverse. Stage 05 reads stage 04's WORM artifacts and produces prose. It never
+decides anything. This fork implements that stage: an AI Foundry deployment, a
+digest Function, and Communication Services delivery.
 
 ### The contract between stages
 
@@ -48,6 +49,7 @@ are the interface; everything else is private implementation.
 | 02 activation | nothing (discovers live state with `azapi` data sources) | Defender plan tiers, the NIST CSF 2.0 assignment |
 | 03 evidence store | 01 | `cosmos_endpoint`, `cosmos_account_id/name`, `evidence_storage_account`, `reports_container`, `collector_function_app`, `collector_principal_id` |
 | 04 reporting | 01, 03 | `reporting_function_app`, `reporter_principal_id` |
+| 05 narrative | 01, 03, 04 | `digest_function_app`, `digest_principal_id`, `foundry_endpoint` |
 | 06 enforcement | 01 | `remediation_mode` |
 
 Stage 01 adopts the Lab 1–2 resources (management groups, sandbox resource group,
@@ -78,7 +80,7 @@ becomes change-managed.
                                            WORM `reports` container (immutable blob)
                                                                     │
                                                                     ▼
-                                           Stage 05 narrative (optional) reads reports
+                                           Stage 05 digest reads WORM reports only
 ```
 
 Three rules make this defensible:
@@ -116,6 +118,7 @@ an OIDC federation, and every identity's roles are a whitelist of its job.
 | **Remediation** `id-grc-remediation-<env>` | User-assigned MI | Monitoring Contributor (sandbox MG); Storage Account Contributor (sandbox MG) *only* when `remediation_mode != audit` | Create diagnostic settings; flip `allowBlobPublicAccess` | Create, delete, or read data from anything |
 | **Collector** `func-grc-collectors-*` | System-assigned MI | Security Reader (subscription); Key Vault Reader (subscription); Cosmos Built-in Data Contributor (evidence account) | Read Defender assessments and Key Vault metadata; write evidence | Change posture; read secret values; write reports |
 | **Reporter** `func-grc-reporting-*` | System-assigned MI | Cosmos Built-in Data Reader; Storage Blob Data Contributor (`reports`) | Read evidence; write immutable reports | Read live platform data; write evidence |
+| **Digest** `func-grc-digest-*` | System-assigned MI | Storage Blob Data Contributor (evidence account); Cognitive Services User (Foundry account); Communication and Email Service Owner (ACS resource) | Read WORM reports; call the Foundry deployment; write the digest; send mail | Read Cosmos; read Defender; change a finding or a score |
 | **CI** (your fork's gate + drift) | GitHub OIDC federation, fork-scoped | Contributor at `mg-grc`; Storage Blob Data Contributor on the state resource group (hardening to a plan-only custom role is a documented exercise) | `terraform plan`, conftest | Write RBAC; hold a secret — there is none |
 
 The boundaries that matter:
@@ -262,8 +265,29 @@ The reporter still cannot call live APIs. It now also writes a weekly OSCAL 1.1.
 SSP that pins the latest assessments `runId` and keyvaults `runId`, joins findings
 through `mappings`, and lands in the WORM `reports` container.
 
+### Narrative
+
+Stage 05 is a separate root module and state file. The digest Function reads the
+latest POA&M JSON, SAR markdown, and SSP JSON from the WORM `reports` container.
+It does not query Cosmos and it does not call Defender. Those three artifacts
+are the human-auditable input.
+
+The Foundry account is kind `AIServices`, local auth off, with a `gpt-5-mini`
+deployment (`2025-08-07`). The earlier `gpt-4o-mini` `2024-07-18` version is
+deprecating and cannot be used for new deployments in this subscription. The
+digest identity holds Cognitive Services User on that account only. Foundry
+Entra inference on this AIServices account requires that role; Cognitive
+Services OpenAI User left chat completions blocked. The system prompt tells the
+model to describe the reports, quote run IDs, and leave findings, scores, and
+remediation decisions alone.
+
+The prose and a sidecar JSON land on dated WORM paths under `digest/`.
+Communication Services then emails the same text when `digest_email_to` is set.
+Mail failure does not delete the WORM artifact. The weekly timer is Monday
+08:00 UTC, after the SSP.
+
 ### Function region
 
-Stages 03 and 04 default `functions_location` to `westus3` in this subscription.
+Stages 03, 04, and 05 default `functions_location` to `westus3` in this subscription.
 Consumption (Y1) quota is regional; `westus3` is where these Function Apps actually
 run.
