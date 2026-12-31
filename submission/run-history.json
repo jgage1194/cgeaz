@@ -1,29 +1,79 @@
 {
-  "capturedAt": "2026-12-27T19:48:28.321386+00:00",
-  "note": "Collector upserts on deterministic IDs. Latest manual collect 2026-12-27T19:45Z after rebuild; timers remain armed for nightly accumulation.",
+  "capturedAt": "2026-12-31T16:49:01.939006+00:00",
+  "note": "Collector upserts overwrite collectedAt, so Cosmos shows the latest stamp per document. Dated WORM reports are the durable timer history.",
   "schedulesUtc": {
     "collect": "05:00 daily",
     "poam": "06:00 daily",
     "sar": "07:00 Mondays",
     "ssp": "07:30 Mondays",
+    "digest": "08:00 Mondays",
     "drift": "08:00 UTC daily"
   },
   "assessments": [
     {
-      "runId": "22136b90-c600-48a8-9061-ee0e546fdfcb",
-      "collectedAt": "2026-12-27T19:45:16.535846+00:00"
+      "runId": "5fb6ec40-ba5a-4fe4-9c00-f8ae086ed217",
+      "collectedAt": "2026-12-29T05:00:00.399629+00:00"
+    },
+    {
+      "runId": "b67fb92e-f912-448c-baab-0ab2bfa34a72",
+      "collectedAt": "2026-12-31T05:00:00.339548+00:00"
     }
   ],
   "keyvaults": [
     {
-      "runId": "cdaa8b88-c8be-42cd-8805-3365b0c6721a",
-      "collectedAt": "2026-12-27T19:45:29.016133+00:00"
+      "runId": "deb40006-245b-47da-822c-54478aecf6dd",
+      "collectedAt": "2026-12-31T05:00:16.603656+00:00"
     }
   ],
+  "wormReports": {
+    "poam": [
+      {
+        "path": "poam-2026-12-27.json",
+        "runId": "93d58d77-322f-47d2-97ac-f88ec87ec96d",
+        "collectedAt": "2026-12-27T19:11:25.681509+00:00",
+        "items": 47
+      },
+      {
+        "path": "poam-2026-12-28.json",
+        "runId": "e866fe16-be2f-4ea2-8e20-1ea3eb3e7be8",
+        "collectedAt": "2026-12-28T05:00:00.381852+00:00",
+        "items": 47
+      },
+      {
+        "path": "poam-2026-12-29.json",
+        "runId": "5fb6ec40-ba5a-4fe4-9c00-f8ae086ed217",
+        "collectedAt": "2026-12-29T05:00:00.399629+00:00",
+        "items": 47
+      },
+      {
+        "path": "poam-2026-12-30.json",
+        "runId": "531d63cf-d204-4871-9913-0a260ca50aed",
+        "collectedAt": "2026-12-30T05:00:00.464403+00:00",
+        "items": 80
+      },
+      {
+        "path": "poam-2026-12-31.json",
+        "runId": "b67fb92e-f912-448c-baab-0ab2bfa34a72",
+        "collectedAt": "2026-12-31T05:00:00.339548+00:00",
+        "items": 80
+      }
+    ],
+    "sar": [
+      "sar-2026-12-27.md",
+      "sar-2026-12-28.md"
+    ],
+    "ssp": [
+      "ssp-2026-12-27.json",
+      "ssp-2026-12-28.json"
+    ],
+    "digest": [
+      "digest-2026-12-28.md"
+    ]
+  },
   "counts": {
     "frameworks": 26,
     "mappings": 10,
-    "assessments": 85,
+    "assessments": 193,
     "keyvaults": 1
   }
 }
