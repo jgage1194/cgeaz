@@ -1,0 +1,26 @@
+data.terraform_remote_state.evidence: Reading...
+data.terraform_remote_state.reporting: Reading...
+data.terraform_remote_state.foundation: Reading...
+random_string.suffix: Refreshing state... [id=41r86q]
+data.terraform_remote_state.reporting: Read complete after 2s
+data.terraform_remote_state.evidence: Read complete after 2s
+data.terraform_remote_state.foundation: Read complete after 2s
+azurerm_service_plan.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Web/serverFarms/asp-grc-digest-dev]
+azurerm_email_communication_service.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/emailServices/acs-email-grc-digest-41r86q]
+azurerm_communication_service.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/communicationServices/acs-grc-digest-41r86q]
+azurerm_cognitive_account.foundry: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.CognitiveServices/accounts/aif-grc-digest-41r86q]
+data.azurerm_storage_account.evidence: Reading...
+azurerm_storage_account.func_internal: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Storage/storageAccounts/stgrcdig41r86q]
+azurerm_email_communication_service_domain.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/emailServices/acs-email-grc-digest-41r86q/domains/AzureManagedDomain]
+azurerm_communication_service_email_domain_association.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/communicationServices/acs-grc-digest-41r86q|/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/emailServices/acs-email-grc-digest-41r86q/domains/AzureManagedDomain]
+azurerm_cognitive_deployment.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.CognitiveServices/accounts/aif-grc-digest-41r86q/deployments/gpt-5-mini]
+data.azurerm_storage_account.evidence: Read complete after 1s [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Storage/storageAccounts/stgrcevids0mdnm]
+azurerm_linux_function_app.digest: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Web/sites/func-grc-digest-41r86q]
+azurerm_role_assignment.digest_foundry: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.CognitiveServices/accounts/aif-grc-digest-41r86q/providers/Microsoft.Authorization/roleAssignments/cb2fb59d-b3cc-ba40-5ce5-1a4cf9166cf7]
+azurerm_role_assignment.digest_acs: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/communicationServices/acs-grc-digest-41r86q/providers/Microsoft.Authorization/roleAssignments/172e941b-8049-0dde-304e-40d29bbb40ea]
+azurerm_role_assignment.digest_blob: Refreshing state... [id=/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Storage/storageAccounts/stgrcevids0mdnm/providers/Microsoft.Authorization/roleAssignments/efa51964-2f7b-dc8d-cb6c-b8ae7076d747]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

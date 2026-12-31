@@ -9,7 +9,7 @@ Capture these files from the running subscription **before** teardown. Do not co
 submission/
   plans/                    human-readable terraform plan per stage
   identities.json           az role assignment list
-  reports/                  generated POA&M, SAR, and SSP artifacts
+  reports/                  generated POA&M, SAR, SSP, and digest artifacts
   run-history.json          timer run history
   worm-denied.json          the blocked delete
   gate-denied.json          Federal Conftest gate failures and the blocked merge
@@ -33,12 +33,14 @@ az role assignment list --all --include-inherited -o json > submission/identitie
 Redact user principal names in `identities.json` before commit. Keep `principalId`,
 `principalType`, role, and scope. Replace personal UPNs with `deployer`.
 
-Copy the latest objects from the WORM `reports` container into `submission/reports/`.
-If a same-day WORM blob already exists, generate the artifacts locally from Cosmos
-and write them into `submission/reports/` — reports still read the store only.
+Copy the latest objects from the WORM `reports` container into `submission/reports/`,
+including the weekly digest. Keep the dated POA&M files: Cosmos upserts overwrite
+`collectedAt`, so those WORM dates are the durable timer history. If a same-day
+WORM blob already exists, generate the artifacts locally from Cosmos and write
+them into `submission/reports/` — reports still read the store only.
 
-Write `run-history.json` from Cosmos `runId` / `collectedAt` values and Function
-invocation times. Write `worm-denied.json` from the Lab 4 delete that fails with
+Write `run-history.json` from Cosmos `runId` / `collectedAt` values and the dated
+WORM report names. Write `worm-denied.json` from the Lab 4 delete that fails with
 `BlobImmutableDueToPolicy`.
 
 `gate-denied.json` records the do-not-merge pull request that attempted a Key Vault

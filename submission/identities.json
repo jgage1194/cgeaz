@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-27T19:48:26.035475+00:00",
+  "capturedAt": "2026-12-31T16:46:32.174514+00:00",
   "note": "ARM role assignments plus Cosmos SQL data-plane roles. User principalName values redacted.",
   "armRoleAssignments": [
     {
@@ -130,6 +130,57 @@
       "type": "Microsoft.Authorization/roleAssignments",
       "updatedBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
       "updatedOn": "2026-12-27T19:08:39.608765+00:00"
+    },
+    {
+      "createdBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "createdOn": "2026-12-27T20:59:07.692532+00:00",
+      "description": "",
+      "id": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Storage/storageAccounts/stgrcevids0mdnm/providers/Microsoft.Authorization/roleAssignments/efa51964-2f7b-dc8d-cb6c-b8ae7076d747",
+      "name": "efa51964-2f7b-dc8d-cb6c-b8ae7076d747",
+      "principalId": "86de8f0a-b77d-4baa-9c28-0a30bdaff69a",
+      "principalName": "cd92b95b-42a6-4b86-bc28-bf51fcbc67bd",
+      "principalType": "ServicePrincipal",
+      "resourceGroup": "rg-grc-evidence-dev",
+      "roleDefinitionId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+      "roleDefinitionName": "Storage Blob Data Contributor",
+      "scope": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Storage/storageAccounts/stgrcevids0mdnm",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "updatedBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "updatedOn": "2026-12-27T20:59:07.692532+00:00"
+    },
+    {
+      "createdBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "createdOn": "2026-12-27T20:59:07.777825+00:00",
+      "description": "",
+      "id": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/communicationServices/acs-grc-digest-41r86q/providers/Microsoft.Authorization/roleAssignments/172e941b-8049-0dde-304e-40d29bbb40ea",
+      "name": "172e941b-8049-0dde-304e-40d29bbb40ea",
+      "principalId": "86de8f0a-b77d-4baa-9c28-0a30bdaff69a",
+      "principalName": "cd92b95b-42a6-4b86-bc28-bf51fcbc67bd",
+      "principalType": "ServicePrincipal",
+      "resourceGroup": "rg-grc-evidence-dev",
+      "roleDefinitionId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/Microsoft.Authorization/roleDefinitions/09976791-48a7-449e-bb21-39d1a415f350",
+      "roleDefinitionName": "Communication and Email Service Owner",
+      "scope": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.Communication/communicationServices/acs-grc-digest-41r86q",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "updatedBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "updatedOn": "2026-12-27T20:59:07.777825+00:00"
+    },
+    {
+      "createdBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "createdOn": "2026-12-27T21:10:58.701284+00:00",
+      "description": "",
+      "id": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.CognitiveServices/accounts/aif-grc-digest-41r86q/providers/Microsoft.Authorization/roleAssignments/cb2fb59d-b3cc-ba40-5ce5-1a4cf9166cf7",
+      "name": "cb2fb59d-b3cc-ba40-5ce5-1a4cf9166cf7",
+      "principalId": "86de8f0a-b77d-4baa-9c28-0a30bdaff69a",
+      "principalName": "cd92b95b-42a6-4b86-bc28-bf51fcbc67bd",
+      "principalType": "ServicePrincipal",
+      "resourceGroup": "rg-grc-evidence-dev",
+      "roleDefinitionId": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/providers/Microsoft.Authorization/roleDefinitions/a97b65f3-24c7-4388-baec-2e87135dc908",
+      "roleDefinitionName": "Cognitive Services User",
+      "scope": "/subscriptions/b8205583-e22f-42cd-9597-8b0ec7307372/resourceGroups/rg-grc-evidence-dev/providers/Microsoft.CognitiveServices/accounts/aif-grc-digest-41r86q",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "updatedBy": "07b3af0d-29ed-42bf-b648-7acaa53d1df3",
+      "updatedOn": "2026-12-27T21:10:58.701284+00:00"
     },
     {
       "createdBy": "9bc07e8e-2805-4f84-a7e7-3098d6ecad25",
